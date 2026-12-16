@@ -1,0 +1,218 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-1
+      author: liquibase
+      changes:
+        - addUniqueConstraint:
+            tableName: rental
+            constraintName: rental_date
+            columnNames: rental_date, inventory_id, customer_id
+  - changeSet:
+      id: 003-2
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: film_category
+            indexName: fk_film_category_category
+            columns:
+              - column: { name: category_id }
+  - changeSet:
+      id: 003-3
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: payment
+            indexName: fk_payment_rental
+            columns:
+              - column: { name: rental_id }
+  - changeSet:
+      id: 003-4
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: actor
+            indexName: idx_actor_last_name
+            columns:
+              - column: { name: last_name }
+  - changeSet:
+      id: 003-5
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: customer
+            indexName: idx_fk_address_id
+            columns:
+              - column: { name: address_id }
+  - changeSet:
+      id: 003-6
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: staff
+            indexName: idx_fk_address_id
+            columns:
+              - column: { name: address_id }
+  - changeSet:
+      id: 003-7
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: store
+            indexName: idx_fk_address_id
+            columns:
+              - column: { name: address_id }
+  - changeSet:
+      id: 003-8
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: address
+            indexName: idx_fk_city_id
+            columns:
+              - column: { name: city_id }
+  - changeSet:
+      id: 003-9
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: city
+            indexName: idx_fk_country_id
+            columns:
+              - column: { name: country_id }
+  - changeSet:
+      id: 003-10
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: payment
+            indexName: idx_fk_customer_id
+            columns:
+              - column: { name: customer_id }
+  - changeSet:
+      id: 003-11
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: rental
+            indexName: idx_fk_customer_id
+            columns:
+              - column: { name: customer_id }
+  - changeSet:
+      id: 003-12
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: film_actor
+            indexName: idx_fk_film_id
+            columns:
+              - column: { name: film_id }
+  - changeSet:
+      id: 003-13
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: inventory
+            indexName: idx_fk_film_id
+            columns:
+              - column: { name: film_id }
+  - changeSet:
+      id: 003-14
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: rental
+            indexName: idx_fk_inventory_id
+            columns:
+              - column: { name: inventory_id }
+  - changeSet:
+      id: 003-15
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: film
+            indexName: idx_fk_language_id
+            columns:
+              - column: { name: language_id }
+  - changeSet:
+      id: 003-16
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: film
+            indexName: idx_fk_original_language_id
+            columns:
+              - column: { name: original_language_id }
+  - changeSet:
+      id: 003-17
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: payment
+            indexName: idx_fk_staff_id
+            columns:
+              - column: { name: staff_id }
+  - changeSet:
+      id: 003-18
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: rental
+            indexName: idx_fk_staff_id
+            columns:
+              - column: { name: staff_id }
+  - changeSet:
+      id: 003-19
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: customer
+            indexName: idx_fk_store_id
+            columns:
+              - column: { name: store_id }
+  - changeSet:
+      id: 003-20
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: staff
+            indexName: idx_fk_store_id
+            columns:
+              - column: { name: store_id }
+  - changeSet:
+      id: 003-21
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: customer
+            indexName: idx_last_name
+            columns:
+              - column: { name: last_name }
+  - changeSet:
+      id: 003-22
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: inventory
+            indexName: idx_store_id_film_id
+            columns:
+              - column: { name: store_id }
+              - column: { name: film_id }
+  - changeSet:
+      id: 003-23
+      author: liquibase
+      changes:
+        - createIndex:
+            tableName: film
+            indexName: idx_title
+            columns:
+              - column: { name: title }
+  - changeSet:
+      id: 003-24
+      author: liquibase
+      changes:
+        - sql:
+            sql: CREATE FULLTEXT INDEX idx_title_description ON film_text (title, description)
+      rollback:
+        - dropIndex:
+            tableName: film_text
+            indexName: idx_title_description

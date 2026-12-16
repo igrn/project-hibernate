@@ -1,0 +1,236 @@
+databaseChangeLog:
+  - changeSet:
+      id: 001-1
+      author: liquibase
+      changes:
+        - createTable:
+            tableName: actor
+            columns:
+              - column: { name: actor_id,    type: SMALLINT UNSIGNED, constraints: { primaryKey: true, nullable: false },
+                          autoIncrement: true }
+              - column: { name: first_name,  type: VARCHAR(45),       constraints: { nullable: false }}
+              - column: { name: last_name,   type: VARCHAR(45),       constraints: { nullable: false }}
+              - column: { name: last_update, type: TIMESTAMP(0),      constraints: { nullable: false },
+                          defaultValueComputed: "CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP" }
+  - changeSet:
+      id: 001-2
+      author: liquibase
+      changes:
+        - createTable:
+            tableName: address
+            columns:
+              - column: { name: address_id,  type: SMALLINT UNSIGNED, constraints: { primaryKey: true, nullable: false },
+                          autoIncrement: true }
+              - column: { name: address,     type: VARCHAR(50),       constraints: { nullable: false }}
+              - column: { name: address2,    type: VARCHAR(50) }
+              - column: { name: district,    type: VARCHAR(20),       constraints: { nullable: false }}
+              - column: { name: city_id,     type: SMALLINT UNSIGNED, constraints: { nullable: false }}
+              - column: { name: postal_code, type: VARCHAR(10) }
+              - column: { name: phone,       type: VARCHAR(20),       constraints: { nullable: false }}
+              - column: { name: last_update, type: TIMESTAMP(0),      constraints: { nullable: false },
+                          defaultValueComputed: "CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP" }
+  - changeSet:
+      id: 001-3
+      author: liquibase
+      changes:
+        - createTable:
+            tableName: category
+            columns:
+              - column: { name: category_id, type: TINYINT(3) UNSIGNED, constraints: { primaryKey: true, nullable: false },
+                          autoIncrement: true }
+              - column: { name: name,        type: VARCHAR(25),         constraints: { nullable: false }}
+              - column: { name: last_update, type: TIMESTAMP(0),        constraints: { nullable: false },
+                          defaultValueComputed: "CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP" }
+  - changeSet:
+      id: 001-4
+      author: liquibase
+      changes:
+        - createTable:
+            tableName: city
+            columns:
+              - column: { name: city_id,     type: SMALLINT UNSIGNED, constraints: { primaryKey: true, nullable: false },
+                          autoIncrement: true }
+              - column: { name: city,        type: VARCHAR(50),       constraints: { nullable: false }}
+              - column: { name: country_id,  type: SMALLINT UNSIGNED, constraints: { nullable: false }}
+              - column: { name: last_update, type: TIMESTAMP(0),      constraints: { nullable: false },
+                          defaultValueComputed: "CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP" }
+  - changeSet:
+      id: 001-5
+      author: liquibase
+      changes:
+        - createTable:
+            tableName: country
+            columns:
+              - column: { name: country_id,  type: SMALLINT UNSIGNED, constraints: { primaryKey: true, nullable: false },
+                          autoIncrement: true }
+              - column: { name: country,     type: VARCHAR(50),       constraints: { nullable: false }}
+              - column: { name: last_update, type: TIMESTAMP(0),      constraints: { nullable: false },
+                          defaultValueComputed: "CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP" }
+  - changeSet:
+      id: 001-6
+      author: liquibase
+      changes:
+        - createTable:
+            tableName: customer
+            columns:
+              - column: { name: customer_id, type: SMALLINT UNSIGNED,   constraints: { primaryKey: true, nullable: false },
+                          autoIncrement: true }
+              - column: { name: store_id,    type: TINYINT(3) UNSIGNED, constraints: { nullable: false }}
+              - column: { name: first_name,  type: VARCHAR(45),         constraints: { nullable: false }}
+              - column: { name: last_name,   type: VARCHAR(45),         constraints: { nullable: false }}
+              - column: { name: email,       type: VARCHAR(50) }
+              - column: { name: address_id,  type: SMALLINT UNSIGNED,   constraints: { nullable: false }}
+              - column: { name: active,      type: TINYINT(1),          constraints: { nullable: false },
+                          defaultValueNumeric: 1 }
+              - column: { name: create_date, type: DATETIME(0),         constraints: { nullable: false }}
+              - column: { name: last_update, type: TIMESTAMP(0),
+                          defaultValueComputed: "CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP" }
+  - changeSet:
+      id: 001-7
+      author: liquibase
+      changes:
+        - createTable:
+            tableName: film
+            columns:
+              - column: { name: film_id,              type: SMALLINT UNSIGNED,    constraints: { primaryKey: true, nullable: false },
+                          autoIncrement: true }
+              - column: { name: title,                type: VARCHAR(128),         constraints: { nullable: false }}
+              - column: { name: description,          type: TEXT }
+              - column: { name: release_year,         type: YEAR(4) }
+              - column: { name: language_id,          type: TINYINT(3) UNSIGNED,  constraints: { nullable: false }}
+              - column: { name: original_language_id, type: TINYINT(3) UNSIGNED }
+              - column: { name: rental_duration,      type: TINYINT(3) UNSIGNED,  constraints: { nullable: false },
+                          defaultValueNumeric: 3 }
+              - column: { name: rental_rate,          type: "DECIMAL(4,2)",       constraints: { nullable: false },
+                          defaultValueNumeric: 4.99 }
+              - column: { name: length,               type: SMALLINT UNSIGNED }
+              - column: { name: replacement_cost,     type: "DECIMAL(5,2)",       constraints: { nullable: false },
+                          defaultValueNumeric: 19.99 }
+              - column: { name: rating,               type: "ENUM('G', 'PG', 'PG-13', 'R', 'NC-17')",
+                          defaultValue: "G" }
+              - column: { name: special_features,     type: "SET('Trailers', 'Commentaries', 'Deleted Scenes', 'Behind the Scenes')" }
+              - column: { name: last_update,          type: TIMESTAMP(0),         constraints: { nullable: false },
+                          defaultValueComputed: "CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP" }
+  - changeSet:
+      id: 001-8
+      author: liquibase
+      changes:
+        - createTable:
+            tableName: film_actor
+            columns:
+              - column: { name: actor_id,    type: SMALLINT UNSIGNED, constraints: { primaryKey: true, nullable: false }}
+              - column: { name: film_id,     type: SMALLINT UNSIGNED, constraints: { primaryKey: true, nullable: false }}
+              - column: { name: last_update, type: TIMESTAMP(0),      constraints: { nullable: false },
+                          defaultValueComputed: "CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP" }
+  - changeSet:
+      id: 001-9
+      author: liquibase
+      changes:
+        - createTable:
+            tableName: film_category
+            columns:
+              - column: { name: film_id,     type: SMALLINT UNSIGNED,   constraints: { primaryKey: true, nullable: false }}
+              - column: { name: category_id, type: TINYINT(3) UNSIGNED, constraints: { primaryKey: true, nullable: false }}
+              - column: { name: last_update, type: TIMESTAMP(0),        constraints: { nullable: false },
+                          defaultValueComputed: "CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP" }
+  - changeSet:
+      id: 001-10
+      author: liquibase
+      changes:
+        - createTable:
+            tableName: film_text
+            columns:
+              - column: { name: film_id,     type: SMALLINT,     constraints: { primaryKey: true, nullable: false }}
+              - column: { name: title,       type: VARCHAR(255), constraints: { nullable: false }}
+              - column: { name: description, type: TEXT }
+  - changeSet:
+      id: 001-11
+      author: liquibase
+      changes:
+        - createTable:
+            tableName: inventory
+            columns:
+              - column: { name: inventory_id, type: MEDIUMINT UNSIGNED,  constraints: { primaryKey: true, nullable: false },
+                          autoIncrement: true }
+              - column: { name: film_id,      type: SMALLINT UNSIGNED,   constraints: { nullable: false }}
+              - column: { name: store_id,     type: TINYINT(3) UNSIGNED, constraints: { nullable: false }}
+              - column: { name: last_update,  type: TIMESTAMP(0),        constraints: { nullable: false },
+                          defaultValueComputed: "CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP" }
+  - changeSet:
+      id: 001-12
+      author: liquibase
+      changes:
+        - createTable:
+            tableName: language
+            columns:
+              - column: { name: language_id, type: TINYINT(3) UNSIGNED, constraints: { primaryKey: true, nullable: false },
+                          autoIncrement: true }
+              - column: { name: name,        type: CHAR(20),            constraints: { nullable: false }}
+              - column: { name: last_update, type: TIMESTAMP(0),        constraints: { nullable: false },
+                          defaultValueComputed: "CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP" }
+  - changeSet:
+      id: 001-13
+      author: liquibase
+      changes:
+        - createTable:
+            tableName: payment
+            columns:
+              - column: { name: payment_id,   type: SMALLINT UNSIGNED,   constraints: { primaryKey: true, nullable: false },
+                          autoIncrement: true }
+              - column: { name: customer_id,  type: SMALLINT UNSIGNED,   constraints: { nullable: false }}
+              - column: { name: staff_id,     type: TINYINT(3) UNSIGNED, constraints: { nullable: false }}
+              - column: { name: rental_id,    type: INT }
+              - column: { name: amount,       type: "DECIMAL(5,2)",      constraints: { nullable: false }}
+              - column: { name: payment_date, type: DATETIME(0),         constraints: { nullable: false }}
+              - column: { name: last_update,  type: TIMESTAMP(0),
+                          defaultValueComputed: "CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP" }
+  - changeSet:
+      id: 001-14
+      author: liquibase
+      changes:
+        - createTable:
+            tableName: rental
+            columns:
+              - column: { name: rental_id,    type: INT,                 constraints: { primaryKey: true, nullable: false },
+                          autoIncrement: true }
+              - column: { name: rental_date,  type: DATETIME(0),         constraints: { nullable: false }}
+              - column: { name: inventory_id, type: MEDIUMINT UNSIGNED,  constraints: { nullable: false }}
+              - column: { name: customer_id,  type: SMALLINT UNSIGNED,   constraints: { nullable: false }}
+              - column: { name: return_date,  type: DATETIME(0) }
+              - column: { name: staff_id,     type: TINYINT(3) UNSIGNED, constraints: { nullable: false }}
+              - column: { name: last_update,  type: TIMESTAMP(0),        constraints: { nullable: false },
+                          defaultValueComputed: "CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP" }
+  - changeSet:
+      id: 001-15
+      author: liquibase
+      changes:
+        - createTable:
+            tableName: staff
+            columns:
+              - column: { name: staff_id,    type: TINYINT(3) UNSIGNED, constraints: { primaryKey: true, nullable: false },
+                          autoIncrement: true }
+              - column: { name: first_name,  type: VARCHAR(45),         constraints: { nullable: false }}
+              - column: { name: last_name,   type: VARCHAR(45),         constraints: { nullable: false }}
+              - column: { name: address_id,  type: SMALLINT UNSIGNED,   constraints: { nullable: false }}
+              - column: { name: picture,     type: BLOB }
+              - column: { name: email,       type: VARCHAR(50) }
+              - column: { name: store_id,    type: TINYINT(3) UNSIGNED, constraints: { nullable: false }}
+              - column: { name: active,      type: TINYINT(1),          constraints: { nullable: false },
+                          defaultValueNumeric: 1 }
+              - column: { name: username,    type: VARCHAR(16),         constraints: { nullable: false }}
+              - column: { name: password,    type: VARCHAR(40) CHARACTER SET utf8mb4 COLLATE utf8mb4_bin }
+              - column: { name: last_update, type: TIMESTAMP(0),        constraints: { nullable: false },
+                          defaultValueComputed: "CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP" }
+  - changeSet:
+      id: 001-16
+      author: liquibase
+      changes:
+        - createTable:
+            tableName: store
+            columns:
+              - column: { name: store_id,         type: TINYINT(3) UNSIGNED, constraints: { primaryKey: true, nullable: false },
+                          autoIncrement: true }
+              - column: { name: manager_staff_id, type: TINYINT(3) UNSIGNED, constraints: { nullable: false, unique: true }}
+              - column: { name: address_id,       type: SMALLINT UNSIGNED,   constraints: { nullable: false }}
+              - column: { name: last_update,      type: TIMESTAMP(0),        constraints: { nullable: false },
+                          defaultValueComputed: "CURRENT_TIMESTAMP on update CURRENT_TIMESTAMP" }

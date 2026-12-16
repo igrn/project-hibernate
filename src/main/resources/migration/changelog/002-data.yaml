@@ -1,0 +1,259 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-1
+      author: liquibase
+      changes:
+        - loadData:
+            tableName: actor
+            file: data/actor.csv
+            relativeToChangelogFile: true
+            encoding: UTF-8
+            columns:
+              - column: { header: actor_id,    name: actor_id,    type: NUMERIC }
+              - column: { header: first_name,  name: first_name,  type: STRING }
+              - column: { header: last_name,   name: last_name,   type: STRING }
+              - column: { header: last_update, name: last_update, type: DATE }
+  - changeSet:
+      id: 002-2
+      author: liquibase
+      changes:
+        - loadData:
+            tableName: address
+            file: data/address.csv
+            relativeToChangelogFile: true
+            encoding: UTF-8
+            columns:
+              - column: { header: address_id,  name: address_id,  type: NUMERIC }
+              - column: { header: address,     name: address,     type: STRING }
+              - column: { header: address2,    name: address2,    type: STRING }
+              - column: { header: district,    name: district,    type: STRING }
+              - column: { header: city_id,     name: city_id,     type: NUMERIC }
+              - column: { header: postal_code, name: postal_code, type: STRING }
+              - column: { header: phone,       name: phone,       type: STRING }
+              - column: { header: last_update, name: last_update, type: DATE }
+  - changeSet:
+      id: 002-3
+      author: liquibase
+      changes:
+        - loadData:
+            tableName: category
+            file: data/category.csv
+            relativeToChangelogFile: true
+            encoding: UTF-8
+            columns:
+              - column: { header: category_id, name: category_id, type: NUMERIC }
+              - column: { header: name,        name: name,        type: STRING }
+              - column: { header: last_update, name: last_update, type: DATE }
+  - changeSet:
+      id: 002-4
+      author: liquibase
+      changes:
+        - loadData:
+            tableName: city
+            file: data/city.csv
+            relativeToChangelogFile: true
+            encoding: UTF-8
+            columns:
+              - column: { header: city_id,     name: city_id,     type: NUMERIC }
+              - column: { header: city,        name: city,        type: STRING }
+              - column: { header: country_id,  name: country_id,  type: NUMERIC }
+              - column: { header: last_update, name: last_update, type: DATE }
+  - changeSet:
+      id: 002-5
+      author: liquibase
+      changes:
+        - loadData:
+            tableName: country
+            file: data/country.csv
+            relativeToChangelogFile: true
+            encoding: UTF-8
+            columns:
+              - column: { header: country_id,  name: country_id,  type: NUMERIC }
+              - column: { header: country,     name: country,     type: STRING }
+              - column: { header: last_update, name: last_update, type: DATE }
+  - changeSet:
+      id: 002-6
+      author: liquibase
+      changes:
+        - loadData:
+            tableName: customer
+            file: data/customer.csv
+            relativeToChangelogFile: true
+            encoding: UTF-8
+            columns:
+              - column: { header: customer_id, name: customer_id, type: NUMERIC }
+              - column: { header: store_id,    name: store_id,    type: NUMERIC }
+              - column: { header: first_name,  name: first_name,  type: STRING }
+              - column: { header: last_name,   name: last_name,   type: STRING }
+              - column: { header: email,       name: email,       type: STRING }
+              - column: { header: address_id,  name: address_id,  type: NUMERIC }
+              - column: { header: active,      name: active,      type: BOOLEAN }
+              - column: { header: create_date, name: create_date, type: STRING }
+              - column: { header: last_update, name: last_update, type: DATE }
+  - changeSet:
+      id: 002-7
+      author: liquibase
+      changes:
+        - loadData:
+            tableName: film
+            file: data/film.csv
+            relativeToChangelogFile: true
+            encoding: UTF-8
+            columns:
+              - column: { header: film_id,              name: film_id,              type: NUMERIC }
+              - column: { header: title,                name: title,                type: STRING }
+              - column: { header: description,          name: description,          type: STRING }
+              - column: { header: release_year,         name: release_year,         type: NUMERIC }
+              - column: { header: language_id,          name: language_id,          type: NUMERIC }
+              - column: { header: original_language_id, name: original_language_id, type: skip }
+              - column: { header: rental_duration,      name: rental_duration,      type: NUMERIC }
+              - column: { header: rental_rate,          name: rental_rate,          type: NUMERIC }
+              - column: { header: length,               name: length,               type: NUMERIC }
+              - column: { header: replacement_cost,     name: replacement_cost,     type: NUMERIC }
+              - column: { header: rating,               name: rating,               type: STRING }
+              - column: { header: special_features,     name: special_features,     type: STRING }
+              - column: { header: last_update,          name: last_update,          type: DATE }
+  - changeSet:
+      id: 002-8
+      author: liquibase
+      changes:
+        - loadData:
+            tableName: film_actor
+            file: data/film_actor.csv
+            relativeToChangelogFile: true
+            encoding: UTF-8
+            columns:
+              - column: { header: actor_id,    name: actor_id,    type: NUMERIC }
+              - column: { header: film_id,     name: film_id,     type: NUMERIC }
+              - column: { header: last_update, name: last_update, type: DATE }
+  - changeSet:
+      id: 002-9
+      author: liquibase
+      changes:
+        - loadData:
+            tableName: film_category
+            file: data/film_category.csv
+            relativeToChangelogFile: true
+            encoding: UTF-8
+            columns:
+              - column: { header: film_id,     name: film_id,     type: NUMERIC }
+              - column: { header: category_id, name: category_id, type: NUMERIC }
+              - column: { header: last_update, name: last_update, type: DATE }
+  - changeSet:
+      id: 002-10
+      author: liquibase
+      changes:
+        - loadData:
+            tableName: film_text
+            file: data/film_text.csv
+            relativeToChangelogFile: true
+            encoding: UTF-8
+            columns:
+              - column: { header: film_id,     name: film_id,     type: NUMERIC }
+              - column: { header: title,       name: title,       type: STRING }
+              - column: { header: description, name: description, type: STRING }
+  - changeSet:
+      id: 002-11
+      author: liquibase
+      changes:
+        - loadData:
+            tableName: inventory
+            file: data/inventory.csv
+            relativeToChangelogFile: true
+            encoding: UTF-8
+            columns:
+              - column: { header: inventory_id, name: inventory_id, type: NUMERIC }
+              - column: { header: film_id,      name: film_id,      type: NUMERIC }
+              - column: { header: store_id,     name: store_id,     type: NUMERIC }
+              - column: { header: last_update,  name: last_update,  type: DATE }
+  - changeSet:
+      id: 002-12
+      author: liquibase
+      changes:
+        - loadData:
+            tableName: language
+            file: data/language.csv
+            relativeToChangelogFile: true
+            encoding: UTF-8
+            columns:
+              - column: { header: language_id, name: language_id, type: NUMERIC }
+              - column: { header: name,        name: name,        type: STRING }
+              - column: { header: last_update, name: last_update, type: DATE }
+  - changeSet:
+      id: 002-13
+      author: liquibase
+      changes:
+        - loadData:
+            tableName: payment
+            file: data/payment.csv
+            relativeToChangelogFile: true
+            encoding: UTF-8
+            columns:
+              - column: { header: payment_id,   name: payment_id,   type: NUMERIC }
+              - column: { header: customer_id,  name: customer_id,  type: NUMERIC }
+              - column: { header: staff_id,     name: staff_id,     type: NUMERIC }
+              - column: { header: rental_id,    name: rental_id,    type: NUMERIC }
+              - column: { header: amount,       name: amount,       type: NUMERIC }
+              - column: { header: payment_date, name: payment_date, type: STRING }
+              - column: { header: last_update,  name: last_update,  type: DATE }
+  - changeSet:
+      id: 002-14
+      author: liquibase
+      changes:
+        - loadData:
+            tableName: rental
+            file: data/rental.csv
+            relativeToChangelogFile: true
+            encoding: UTF-8
+            columns:
+              - column: { header: rental_id,    name: rental_id,    type: NUMERIC }
+              - column: { header: rental_date,  name: rental_date,  type: STRING }
+              - column: { header: inventory_id, name: inventory_id, type: NUMERIC }
+              - column: { header: customer_id,  name: customer_id,  type: NUMERIC }
+              - column: { header: return_date,  name: return_date,  type: STRING }
+              - column: { header: staff_id,     name: staff_id,     type: NUMERIC }
+              - column: { header: last_update,  name: last_update,  type: DATE }
+  - changeSet:
+      id: 002-15
+      author: liquibase
+      changes:
+        - loadData:
+            tableName: staff
+            file: data/staff.csv
+            relativeToChangelogFile: true
+            encoding: UTF-8
+            columns:
+              - column: { header: staff_id,    name: staff_id,    type: NUMERIC }
+              - column: { header: first_name,  name: first_name,  type: STRING }
+              - column: { header: last_name,   name: last_name,   type: STRING }
+              - column: { header: address_id,  name: address_id,  type: NUMERIC }
+              - column: { header: picture,     name: picture,     type: skip }
+              - column: { header: email,       name: email,       type: STRING }
+              - column: { header: store_id,    name: store_id,    type: NUMERIC }
+              - column: { header: active,      name: active,      type: BOOLEAN }
+              - column: { header: username,    name: username,    type: STRING }
+              - column: { header: password,    name: password,    type: STRING }
+              - column: { header: last_update, name: last_update, type: DATE }
+  - changeSet:
+      id: 002-16
+      author: liquibase
+      changes:
+        - loadData:
+            tableName: store
+            file: data/store.csv
+            relativeToChangelogFile: true
+            encoding: UTF-8
+            columns:
+              - column: { header: store_id,         name: store_id,         type: NUMERIC }
+              - column: { header: manager_staff_id, name: manager_staff_id, type: NUMERIC }
+              - column: { header: address_id,       name: address_id,       type: NUMERIC }
+              - column: { header: last_update,      name: last_update,      type: DATE }
+  - changeSet:
+      id: 002-17
+      author: liquibase
+      changes:
+        - update:
+            tableName: staff
+            where: staff_id = 1
+            columns:
+              - column: { name: picture, valueBlobFile: blob/staff.png }

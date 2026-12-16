@@ -1,0 +1,25 @@
+### Maven ###
+target/
+
+### IntelliJ IDEA ###
+.idea/
+*.iml
+
+### Eclipse ###
+.settings/
+.classpath
+.project
+
+### NetBeans ###
+/dist/
+/nbbuild/
+/nbdist/
+/nbproject/private/
+
+### VS Code ###
+.vscode/
+
+### OS ###
+*~
+.DS_Store
+Thumbs.db

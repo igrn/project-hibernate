@@ -1,0 +1,13 @@
+databaseChangeLog:
+  - include:
+      file: changelog/001-schema.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changelog/002-data.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changelog/003-indexes.yaml
+      relativeToChangelogFile: true
+  - include:
+      file: changelog/004-fkeys.yaml
+      relativeToChangelogFile: true
