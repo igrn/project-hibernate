@@ -125,7 +125,7 @@ databaseChangeLog:
             columns:
               - column: { header: actor_id,    name: actor_id,    type: NUMERIC }
               - column: { header: film_id,     name: film_id,     type: NUMERIC }
-              - column: { header: last_update, name: last_update, type: DATE }
+              - column: { header: last_update, name: last_update, type: skip }
   - changeSet:
       id: 002-9
       author: liquibase
@@ -138,20 +138,7 @@ databaseChangeLog:
             columns:
               - column: { header: film_id,     name: film_id,     type: NUMERIC }
               - column: { header: category_id, name: category_id, type: NUMERIC }
-              - column: { header: last_update, name: last_update, type: DATE }
-  - changeSet:
-      id: 002-10
-      author: liquibase
-      changes:
-        - loadData:
-            tableName: film_text
-            file: data/film_text.csv
-            relativeToChangelogFile: true
-            encoding: UTF-8
-            columns:
-              - column: { header: film_id,     name: film_id,     type: NUMERIC }
-              - column: { header: title,       name: title,       type: STRING }
-              - column: { header: description, name: description, type: STRING }
+              - column: { header: last_update, name: last_update, type: skip }
   - changeSet:
       id: 002-11
       author: liquibase

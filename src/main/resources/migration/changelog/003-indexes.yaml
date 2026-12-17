@@ -211,8 +211,8 @@ databaseChangeLog:
       author: liquibase
       changes:
         - sql:
-            sql: CREATE FULLTEXT INDEX idx_title_description ON film_text (title, description)
+            sql: CREATE FULLTEXT INDEX idx_title_description ON film (title, description)
       rollback:
         - dropIndex:
-            tableName: film_text
+            tableName: film
             indexName: idx_title_description
