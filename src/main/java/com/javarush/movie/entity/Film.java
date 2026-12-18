@@ -74,6 +74,23 @@ public class Film extends BaseEntity {
     )
     private Set<Category> categories = new HashSet<>();
 
-    @OneToMany(mappedBy = "film")
+    @OneToMany(mappedBy = "film", cascade = CascadeType.PERSIST)
     private List<Inventory> inventories = new ArrayList<>();
+
+    public void addActor(Actor actor) {
+        actors.add(actor);
+        //actor.getFilms().add(this);
+    }
+
+    public void addCategory(Category category) {
+        categories.add(category);
+        //category.getFilms().add(this);
+    }
+
+    public void addInventory(Store store) {
+        Inventory inventory = new Inventory();
+        inventory.setFilm(this);
+        inventory.setStore(store);
+        inventories.add(inventory);
+    }
 }
