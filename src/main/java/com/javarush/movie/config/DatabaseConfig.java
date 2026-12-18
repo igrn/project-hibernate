@@ -15,6 +15,7 @@ import liquibase.database.DatabaseFactory;
 import liquibase.database.jvm.JdbcConnection;
 import liquibase.resource.ClassLoaderResourceAccessor;
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.hibernate.SessionFactory;
 import org.hibernate.boot.MetadataSources;
 import org.hibernate.boot.registry.StandardServiceRegistry;
@@ -37,7 +38,7 @@ import static liquibase.command.core.helpers.DbUrlConnectionArgumentsCommandStep
 import static org.hibernate.cfg.AvailableSettings.*;
 import static org.hibernate.cfg.SchemaToolingSettings.HBM2DDL_AUTO;
 
-//@Slf4j
+@Slf4j
 @Configuration
 @RequiredArgsConstructor
 public class DatabaseConfig implements AutoCloseable {
@@ -106,7 +107,7 @@ public class DatabaseConfig implements AutoCloseable {
                 try {
                     DriverManager.deregisterDriver(driver);
                 } catch (SQLException e) {
-                    //log.error("Failed to deregister JDBC driver", e);
+                    log.error("Failed to deregister JDBC driver", e);
                 }
             }
         }

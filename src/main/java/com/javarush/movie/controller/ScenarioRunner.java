@@ -35,7 +35,7 @@ public class ScenarioRunner {
         CustomerResponseDto customer = createCustomer();
         FilmResponseDto film = releaseFilm();
         rentAndReturnFilm(customer, film);
-        System.out.println("================ PIPELINE COMPLETED SUCCESSFULLY ================");
+        System.out.println("================ PIPELINE COMPLETED SUCCESSFULLY ================\n");
     }
 
     private static String generateSuffix() {
@@ -100,10 +100,10 @@ public class ScenarioRunner {
 
         System.out.printf("""
                 
-                ┌─ [Step %d] %s ─────────────────────────────
+                +- [Step %d] %s ---------------------------------------------
                 %s
-                └────────────────────────────────────────────────────────────
-                
+                +------------------------------------------------------------
+
                 """, stepNumber, title, formattedFields);
     }
 }

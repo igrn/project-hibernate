@@ -1,0 +1,37 @@
+name: project_hibernate
+
+services:
+  mysql:
+    image: mysql:26
+    container_name: project_hibernate_mysql
+    ports:
+      - "3306:3306"
+    environment:
+      MYSQL_DATABASE: movie
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - data:/var/lib/mysql
+    healthcheck:
+      test: >
+        MYSQL_PWD=$$MYSQL_ROOT_PASSWORD
+        mysql -h 127.0.0.1 -uroot -D$$MYSQL_DATABASE -e 'SELECT 1'
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  webapp:
+    build: .
+    image: project_hibernate:1.0
+    container_name: project_hibernate_webapp
+    ports:
+      - "8080:8080"
+    environment:
+      DB_URL: jdbc:mysql://mysql:3306/movie
+      DB_USER: root
+      DB_PASSWORD: root
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  data:
