@@ -22,4 +22,10 @@ public record CreateFilmDto(
         Set<Long> actorIds,
         Set<Long> categoryIds,
         Map<Long, Integer> storeInventories
-) {}
+) {
+    public CreateFilmDto {
+        actorIds = (actorIds == null) ? Set.of() : actorIds;
+        categoryIds = (categoryIds == null) ? Set.of() : categoryIds;
+        storeInventories = (storeInventories == null) ? Map.of() : storeInventories;
+    }
+}

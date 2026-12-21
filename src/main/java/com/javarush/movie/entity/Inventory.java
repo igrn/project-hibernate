@@ -1,6 +1,7 @@
 package com.javarush.movie.entity;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -24,6 +25,7 @@ public class Inventory extends BaseEntity {
     @JoinColumn(name = "store_id", nullable = false)
     private Store store;
 
+    @Setter(AccessLevel.NONE)
     @OneToMany(mappedBy = "inventory")
     private List<Rental> rentals = new ArrayList<>();
 }

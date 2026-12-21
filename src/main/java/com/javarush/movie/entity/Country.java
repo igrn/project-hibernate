@@ -1,6 +1,7 @@
 package com.javarush.movie.entity;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 
@@ -19,6 +20,7 @@ public class Country extends BaseEntity {
     @Column(name = "country", nullable = false, length = 50)
     private String country;
 
+    @Setter(AccessLevel.NONE)
     @OneToMany(mappedBy = "country")
     private Set<City> cities = new HashSet<>();
 }

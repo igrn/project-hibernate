@@ -49,9 +49,9 @@ database container.
 
    ```bash
    docker run -d \
-     --name movie_mysql \
+     --name project_hibernate_mysql \
      -p 3306:3306 \
-     -v movie_data:/var/lib/mysql \
+     -v project_hibernate_data:/var/lib/mysql \
      -e MYSQL_DATABASE=movie \
      -e MYSQL_ROOT_PASSWORD=root \
      mysql:26

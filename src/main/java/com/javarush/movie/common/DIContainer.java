@@ -2,6 +2,8 @@ package com.javarush.movie.common;
 
 import com.javarush.movie.common.annotation.Bean;
 import com.javarush.movie.common.annotation.Configuration;
+import com.javarush.movie.common.annotation.Service;
+import com.javarush.movie.common.transaction.ProxyFactory;
 import jakarta.inject.Singleton;
 
 import java.lang.reflect.Constructor;
@@ -19,6 +21,7 @@ public class DIContainer implements AutoCloseable {
     private final Map<Class<?>, Supplier<?>> factories = new ConcurrentHashMap<>();
     private final Deque<AutoCloseable> closeables = new ArrayDeque<>();
 
+    // We assume that all components are singletons
     public void scanFrom(Class<?> rootClass) {
         String basePackage = rootClass.getPackageName();
         PackageScanner
@@ -26,9 +29,18 @@ public class DIContainer implements AutoCloseable {
                 .forEach(this::registerComponent);
     }
 
-    private void registerComponent(Class<?> type) {
+    private void registerComponent(Class<?> component) {
+        switch (component) {
+            case Class<?> config when config.isAnnotationPresent(Configuration.class)
+                    -> registerConfiguration(config);
+            case Class<?> service when service.isAnnotationPresent(Service.class)
+                    -> registerService(service);
+            default -> factories.put(component, () -> createInstance(component));
+        }
+    }
+
+    private void registerConfiguration(Class<?> type) {
         factories.put(type, () -> createInstance(type));
-        if (!type.isAnnotationPresent(Configuration.class)) return;
 
         Arrays.stream(type.getDeclaredMethods())
                 .filter(method -> method.isAnnotationPresent(Bean.class))
@@ -36,6 +48,18 @@ public class DIContainer implements AutoCloseable {
                         method.getReturnType(),
                         () -> invokeBeanMethod(type, method)
                 ));
+    }
+
+    private void registerService(Class<?> type) {
+        if (ProxyFactory.requiresProxy(type)) {
+            factories.put(type, () -> {
+                ProxyFactory proxyFactory = getBean(ProxyFactory.class);
+                Class<?> proxy = proxyFactory.createProxy(type);
+                return createInstance(proxy);
+            });
+        } else {
+            factories.put(type, () -> createInstance(type));
+        }
     }
 
     public Stream<Class<?>> getBeanTypes() {
@@ -71,8 +95,7 @@ public class DIContainer implements AutoCloseable {
         return switch (matches.size()) {
             case 0 -> null;
             case 1 -> matches.getFirst();
-            default -> throw new RuntimeException(
-                    MULTIPLE_IMPLEMENTATIONS + type.getName());
+            default -> throw new RuntimeException(MULTIPLE_IMPLEMENTATIONS + type.getName());
         };
     }
 
@@ -96,8 +119,7 @@ public class DIContainer implements AutoCloseable {
     }
 
     private Object[] resolveArguments(Executable executable) {
-        return Arrays.stream(executable.getParameterTypes())
-                .map(this::getBean).toArray();
+        return Arrays.stream(executable.getParameterTypes()).map(this::getBean).toArray();
     }
 
     // Closes Hibernate's SessionFactory, HikariCP's DataSource,

@@ -6,8 +6,6 @@ import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
-import java.util.HashSet;
-import java.util.Set;
 
 @Getter
 @Setter
@@ -41,10 +39,4 @@ public class Customer extends BaseEntity {
     @CreationTimestamp
     @Column(name = "create_date", nullable = false)
     private LocalDateTime createDate;
-
-    @OneToMany(mappedBy = "customer")
-    private Set<Payment> payments = new HashSet<>();
-
-    @OneToMany(mappedBy = "customer")
-    private Set<Rental> rentals = new HashSet<>();
 }

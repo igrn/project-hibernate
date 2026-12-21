@@ -1,13 +1,13 @@
 package com.javarush.movie.repository;
 
 import com.javarush.movie.common.annotation.Component;
+import com.javarush.movie.common.transaction.SessionHolder;
 import com.javarush.movie.entity.Staff;
 import com.javarush.movie.repository.base.BaseRepository;
-import org.hibernate.SessionFactory;
 
 @Component
 public class StaffRepository extends BaseRepository<Staff> {
-    public StaffRepository(SessionFactory sessionFactory) {
-        super(sessionFactory);
+    public StaffRepository(SessionHolder sessionHolder) {
+        super(sessionHolder);
     }
 }

@@ -1,6 +1,7 @@
 package com.javarush.movie.entity;
 
 import jakarta.persistence.*;
+import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.JdbcTypeCode;
@@ -58,6 +59,7 @@ public class Film extends BaseEntity {
     @Column(name = "special_features", nullable = false, columnDefinition = "json")
     private List<String> specialFeatures = new ArrayList<>();
 
+    @Setter(AccessLevel.NONE)
     @ManyToMany
     @JoinTable(
             name = "film_actor",
@@ -66,6 +68,7 @@ public class Film extends BaseEntity {
     )
     private Set<Actor> actors = new HashSet<>();
 
+    @Setter(AccessLevel.NONE)
     @ManyToMany
     @JoinTable(
             name = "film_category",
@@ -74,17 +77,16 @@ public class Film extends BaseEntity {
     )
     private Set<Category> categories = new HashSet<>();
 
+    @Setter(AccessLevel.NONE)
     @OneToMany(mappedBy = "film", cascade = CascadeType.PERSIST)
     private List<Inventory> inventories = new ArrayList<>();
 
     public void addActor(Actor actor) {
         actors.add(actor);
-        //actor.getFilms().add(this);
     }
 
     public void addCategory(Category category) {
         categories.add(category);
-        //category.getFilms().add(this);
     }
 
     public void addInventory(Store store) {

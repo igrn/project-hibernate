@@ -15,8 +15,6 @@ public interface CustomerMapper {
     @Mapping(target = "store", ignore = true)
     @Mapping(target = "active", ignore = true)
     @Mapping(target = "createDate", ignore = true)
-    @Mapping(target = "payments", ignore = true)
-    @Mapping(target = "rentals", ignore = true)
     Customer toEntity(CreateCustomerDto dto);
 
     @Mapping(target = "id", ignore = true)

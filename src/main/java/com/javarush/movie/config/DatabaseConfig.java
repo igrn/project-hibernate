@@ -70,7 +70,7 @@ public class DatabaseConfig implements AutoCloseable {
         return sources.buildMetadata().buildSessionFactory();
     }
 
-    // Run in a separate thread because of a known bug in Liquibase 4.x+:
+    // Runs in a separate thread because of a known bug in Liquibase 4.x+:
     // https://github.com/liquibase/liquibase/issues/6891
     public void runMigrations(DataSource dataSource) {
         try (ExecutorService executor = Executors.newSingleThreadExecutor()) {
@@ -95,7 +95,7 @@ public class DatabaseConfig implements AutoCloseable {
         }
     }
 
-    //Unregisters JDBC drivers on shutdown (only one in this case)
+    // Unregisters JDBC drivers on shutdown (only one in this case)
     @Override
     public void close() {
         ClassLoader classLoader = Thread.currentThread().getContextClassLoader();
@@ -110,6 +110,21 @@ public class DatabaseConfig implements AutoCloseable {
                     log.error("Failed to deregister JDBC driver", e);
                 }
             }
+        }
+        shutdownMySqlCleanupThread(classLoader);
+    }
+
+    private void shutdownMySqlCleanupThread(ClassLoader classLoader) {
+        try {
+            Class<?> cleanupClass = Class.forName(
+                    "com.mysql.cj.jdbc.AbandonedConnectionCleanupThread",
+                    false, classLoader
+            );
+            cleanupClass.getMethod("checkedShutdown").invoke(null);
+        } catch (ClassNotFoundException ignored) {
+            // Do nothing if our DBMS is not MySQL
+        } catch (Exception e) {
+            log.error("Failed to shutdown MySQL cleanup thread", e);
         }
     }
 }

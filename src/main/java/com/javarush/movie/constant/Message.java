@@ -15,4 +15,5 @@ public class Message {
     public final String PACKAGE_NOT_FOUND           = "Package not found: ";
     public final String PROPERTIES_FILE_NOT_FOUND   = "Properties file not found: ";
     public final String PROPERTY_NOT_FOUND          = "Missing required property: ";
+    public final String SESSION_NOT_FOUND           = "No active Session in current thread";
 }

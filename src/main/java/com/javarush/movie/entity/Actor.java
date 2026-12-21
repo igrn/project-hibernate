@@ -1,11 +1,11 @@
 package com.javarush.movie.entity;
 
-import jakarta.persistence.*;
+import jakarta.persistence.AttributeOverride;
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.Setter;
-
-import java.util.HashSet;
-import java.util.Set;
 
 @Getter
 @Setter
@@ -21,7 +21,4 @@ public class Actor extends BaseEntity {
 
     @Column(name = "last_name", nullable = false, length = 45)
     private String lastName;
-
-    @ManyToMany(mappedBy = "actors")
-    private Set<Film> films = new HashSet<>();
 }
